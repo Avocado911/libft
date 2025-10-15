@@ -8,6 +8,7 @@ void	*ft_memmove(void *dst, const void *src, size_t n)
 
 	d = (unsigned char *)dst;
 	s = (const unsigned char *)src;
+	i = 0;
 	if ((dst == NULL) && (src == NULL))
 		return (NULL);
 	if (d < s)
