@@ -26,6 +26,8 @@ static	size_t	count_words(char const *s, char c)
 	return (words);
 }
 
+// we pass s + start to substr, otherwise it measures the whole string
+// again on every word and split becomes O(n^2)
 static	char	**write_result(char const *s, char c, char	**res)
 {
 	size_t	start;
@@ -39,7 +41,7 @@ static	char	**write_result(char const *s, char c, char	**res)
 	{
 		if ((s[i + 1] == c || s[i + 1] == '\0') && s[i] != c)
 		{
-			res[word] = ft_substr(s, start, i - start + 1);
+			res[word] = ft_substr(s + start, 0, i - start + 1);
 			if (!res[word])
 			{
 				ft_free(res);

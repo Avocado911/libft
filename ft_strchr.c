@@ -7,7 +7,8 @@ char	*ft_strchr(const char *s, int c)
 	d = (unsigned char)c;
 	while (*s)
 	{
-		if (*s == d)
+		// compare as unsigned char, otherwise bytes > 127 never match
+		if ((unsigned char)*s == d)
 			return ((char *)s);
 		s++;
 	}

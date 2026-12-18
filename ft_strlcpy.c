@@ -2,27 +2,17 @@
 
 size_t	ft_strlcpy(char *dst, const char *src, size_t dstsize)
 {
-	int	a;
-	int	b;
+	size_t	i;
 
-	a = 0;
-	b = 0;
-	if (src[a] == '\0')
-	{
-		dst[b] = '\0';
-		return (ft_strlen(src));
-	}
+	// with dstsize 0 the man page says dst must not be touched at all
 	if (dstsize == 0)
 		return (ft_strlen(src));
-	while (dstsize > 1 && src[a] != '\0')
+	i = 0;
+	while (i < dstsize - 1 && src[i] != '\0')
 	{
-		dst[b] = src[a];
-		dstsize--;
-		a++;
-		b++;
+		dst[i] = src[i];
+		i++;
 	}
-	dst[b] = '\0';
-	while (src[a] != '\0')
-		a++;
+	dst[i] = '\0';
 	return (ft_strlen(src));
 }

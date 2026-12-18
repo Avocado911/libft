@@ -2,16 +2,15 @@
 
 char	*ft_strrchr(const char *s, int c)
 {
-	int	i;
+	size_t	i;
 
-	i = 0;
-	while (s[i] != '\0')
-		i++;
-	while (i >= 0)
+	// we start one past the end so the final '\0' is checked too
+	i = ft_strlen(s) + 1;
+	while (i > 0)
 	{
+		i--;
 		if (s[i] == (char)c)
 			return ((char *)s + i);
-		i--;
 	}
-	return (0);
+	return (NULL);
 }

@@ -2,14 +2,11 @@
 
 void	ft_lstiter(t_list *lst, void (*f)(void *))
 {
-	t_list	*list_ptr;
-
-	if (!lst)
+	if (!f)
 		return ;
-	list_ptr = lst;
-	while (list_ptr != NULL)
+	while (lst != NULL)
 	{
-		(*f)(list_ptr->content);
-		list_ptr = list_ptr->next;
+		f(lst->content);
+		lst = lst->next;
 	}
 }

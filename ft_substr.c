@@ -1,28 +1,30 @@
 #include "libft.h"
 
+// we never measure the whole string: we only walk up to start and then
+// up to len chars, so ft_split (that calls this once per word) stays O(n)
 char	*ft_substr(char const *s, unsigned int start, size_t len)
 {
 	size_t	i;
+	size_t	avail;
 	char	*res;
 
-	i = 0;
 	if (!s)
-		return (0);
-	if (start > ft_strlen(s))
-	{
-		res = malloc(1);
-		if (!res)
-			return (0);
-		res[0] = '\0';
-		return (res);
-	}
-	if (ft_strlen(s) - start < len)
-		len = ft_strlen(s) - start;
-	res = malloc(sizeof(char) * (len + 1));
+		return (NULL);
+	i = 0;
+	while (i < start && s[i])
+		i++;
+	avail = 0;
+	while (i == start && avail < len && s[start + avail])
+		avail++;
+	res = malloc(sizeof(char) * (avail + 1));
 	if (!res)
-		return (0);
-	while (start < ft_strlen(s) && i < len && s[start])
-		res[i++] = s[start++];
+		return (NULL);
+	i = 0;
+	while (i < avail)
+	{
+		res[i] = s[start + i];
+		i++;
+	}
 	res[i] = '\0';
 	return (res);
 }

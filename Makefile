@@ -33,7 +33,6 @@ SRC = ft_strlen.c \
 	  ft_split.c \
 	  ft_putchar_fd.c \
 	  ft_putstr_fd.c \
-	  ft_putstr_fd.c \
 	  ft_putendl_fd.c \
 	  ft_putnbr_fd.c \
 	  ft_itoa.c \
@@ -58,7 +57,8 @@ $(NAME): $(OBJ)
 	ar -rcs $(NAME) $(OBJ)
 	@echo "$(NAME) created"
 
-%.o: %.c
+# the header is a dependency so touching it recompiles everything
+%.o: %.c libft.h
 	cc $(FLAG) -c $< -o $@
 
 clean:
@@ -66,12 +66,17 @@ clean:
 	@echo "OBJ deleted"
 
 fclean: clean
-	rm -f $(NAME)
+	rm -f $(NAME) .bonus
 	@echo "$(NAME) deleted"
 
 re: fclean all
 
-bonus: $(NAME) $(BONUS_OBJ)
-	ar -rcs $(NAME) $(BONUS_OBJ)
+# .bonus is an empty file that says the bonus is already in the archive,
+# so a second make bonus does not relink
+bonus: .bonus
 
-.PHONY: all, clean, fclean, re, bonus
+.bonus: $(NAME) $(BONUS_OBJ)
+	ar -rcs $(NAME) $(BONUS_OBJ)
+	@touch .bonus
+
+.PHONY: all clean fclean re bonus

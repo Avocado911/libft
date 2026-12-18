@@ -2,16 +2,15 @@
 
 void	*ft_memset(void *b, int c, size_t len)
 {
-	int				i;
+	size_t			i;
 	unsigned char	*bigc;
 
 	bigc = b;
 	i = 0;
-	while (len > 0)
+	while (i < len)
 	{
-		bigc[i] = (char)c;
-		len--;
+		bigc[i] = (unsigned char)c;
 		i++;
 	}
-	return (bigc);
+	return (b);
 }
